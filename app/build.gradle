@@ -1,0 +1,94 @@
+
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services' // ADD THIS LINE
+}
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    namespace 'com.sportsync.app'
+    compileSdk 34 // Ensure this is 33 or 34
+
+    defaultConfig {
+        applicationId "com.sportsync.app"
+        minSdk 26 // Change this from 24 to 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        pickFirst '**/*.so'
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+        exclude 'META-INF/*.kotlin_module'
+    }
+
+    // Enable ViewBinding for XML layouts
+    buildFeatures {
+        viewBinding true
+        buildConfig = true
+    }
+    defaultConfig {
+        // ... your existing applicationId, minSdk, targetSdk ...
+        buildConfigField "long", "ZEGO_APP_ID", "${localProps.getProperty('ZEGO_APP_ID', '0')}L"
+        buildConfigField "String", "ZEGO_APP_SIGN", "\"${localProps.getProperty('ZEGO_APP_SIGN', '')}\""
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // ADD THESE FIREBASE DEPENDENCIES
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+
+    // QR Code Generation and Scanning
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    implementation 'com.google.zxing:core:3.4.1'
+
+    // Google Maps and Location
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    implementation 'com.google.android.gms:play-services-location:21.2.0'
+
+    // Firebase Storage and Glide (for image loading)
+    implementation 'com.google.firebase:firebase-storage:20.3.0'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // Media3 ExoPlayer for Video Playback
+    implementation 'androidx.media3:media3-exoplayer:1.2.0'
+    implementation 'androidx.media3:media3-ui:1.2.0'
+
+    // ZegoCloud Video/Voice Calling
+    implementation 'com.github.ZEGOCLOUD:zego_uikit_prebuilt_call_android:+'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}

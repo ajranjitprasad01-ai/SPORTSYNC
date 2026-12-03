@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/background_dark">
+
+    <TextView
+        android:id="@+id/tvLobbyMatchName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Loading Match..."
+        android:textColor="@color/text_light"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tvLobbySport"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sport"
+        android:textColor="@color/secondary_electric_blue"
+        android:textSize="18sp"
+        android:layout_marginBottom="24dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/surface_dark"
+        app:cardCornerRadius="12dp"
+        android:layout_marginBottom="32dp"
+        app:strokeColor="@color/secondary_electric_blue"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvLobbyDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date &amp; Time"
+                android:textColor="@color/text_light"
+                android:textSize="16sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tvLobbyVenue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Venue Location"
+                android:textColor="@color/text_light"
+                android:textSize="16sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tvLobbyCapacity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Required Players: 0"
+                android:textColor="@color/accent_orange"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnJoinMatch"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Join Match"
+        app:backgroundTint="@color/accent_orange"
+        android:textColor="@color/text_light"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGenerateQR"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:text="Generate Check-In QR"
+        app:backgroundTint="@color/secondary_electric_blue"
+        android:textColor="@color/text_dark"
+        android:visibility="gone"/> <!-- Hidden by default -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnScanQR"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:text="Scan QR to Check-In"
+        android:textColor="@color/accent_orange"
+        app:strokeColor="@color/accent_orange"
+        android:visibility="gone"/> <!-- Hidden by default -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLiveScore"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="8dp"
+        android:text="Open Live Scoreboard"
+        android:textColor="@color/secondary_electric_blue"
+        android:visibility="gone"/> <!-- Hidden by default, shown if joined -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAutoBalance"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="8dp"
+        android:text="Auto-Balance Teams (Algorithm)"
+        android:textColor="#9C27B0"
+        app:strokeColor="#9C27B0"
+        android:visibility="gone"/> <!-- Hidden by default, shown to Organizer -->
+
+</LinearLayout>
